@@ -1,5 +1,6 @@
 package com.github.matheuscslago.paymentengine.domain;
 
+import com.github.matheuscslago.paymentengine.enums.Method;
 import com.github.matheuscslago.paymentengine.exception.InsufficientCreditLimitException;
 import com.github.matheuscslago.paymentengine.interfaces.PaymentProcessor;
 
@@ -31,6 +32,11 @@ public class CreditCardPayment implements PaymentProcessor {
             System.out.println("[Credit] Payment of R$" + total + " approved! Remaining Limit: R$" + this.creditLimit);
             return true;
         }
+    }
+
+    @Override
+    public String method() {
+        return "Credit Card";
     }
 
     public String getCardNumber() {

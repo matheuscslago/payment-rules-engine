@@ -2,6 +2,7 @@ package com.github.matheuscslago.paymentengine.main;
 
 import com.github.matheuscslago.paymentengine.domain.CreditCardPayment;
 import com.github.matheuscslago.paymentengine.domain.PixPayment;
+import com.github.matheuscslago.paymentengine.domain.TransactionRecord;
 import com.github.matheuscslago.paymentengine.interfaces.PaymentProcessor;
 import com.github.matheuscslago.paymentengine.service.ExecutePayment;
 
@@ -18,6 +19,9 @@ public class TesteMain {
 
         PaymentProcessor pixPayment = new PixPayment("01312", 1000.0);
         engine.executePayment(pixPayment, 150.0);
+
+        TransactionRecord transactionRecord = new TransactionRecord(11);
+        System.out.println("\n" + transactionRecord.getDate());
 
     }
 }
