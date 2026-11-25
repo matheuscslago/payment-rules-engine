@@ -1,12 +1,14 @@
 package com.github.matheuscslago.paymentengine.exception;
 
 public class InvalidPixKeyException extends RuntimeException {
+    private final String shortReason;
 
-    public InvalidPixKeyException() {
-        super("[Error] Invalid Pix Key!");
+    public InvalidPixKeyException(String shortReason, String fullReason) {
+        super(fullReason);
+        this.shortReason = shortReason;
     }
 
-    public InvalidPixKeyException(String message) {
-        super(message);
+    public String getShortReason() {
+        return shortReason;
     }
 }

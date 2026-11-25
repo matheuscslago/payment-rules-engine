@@ -1,10 +1,8 @@
 package com.github.matheuscslago.paymentengine.exception;
 
-public class InsufficientCreditLimitException extends RuntimeException {
-    public InsufficientCreditLimitException(){
-        super("Insufficient Credit Limit!");
+public class InsufficientCreditLimitException extends PaymentException {
+    public InsufficientCreditLimitException(String shortReason, String fullReason) {
+        super(shortReason, fullReason);
     }
-    public InsufficientCreditLimitException(String message) {
-        super(message);
-    }
+
 }

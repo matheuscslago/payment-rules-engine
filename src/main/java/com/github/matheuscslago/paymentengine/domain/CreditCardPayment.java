@@ -14,7 +14,9 @@ public class CreditCardPayment implements PaymentProcessor {
         }
 
         if (creditLimit < 0) {
-            throw new InsufficientCreditLimitException("[Error] Initial credit limit cannot be negative!");
+            throw new InsufficientCreditLimitException(
+                    "Insufficient Credit Limit",
+                    "[Error] Initial credit limit cannot be negative!");
         }
 
         this.cardNumber = cardNumber;
@@ -22,11 +24,13 @@ public class CreditCardPayment implements PaymentProcessor {
     }
 
     @Override
-    public boolean processPayment(double amount){
+    public boolean processPayment(double amount) {
         double total = amount + (amount * ADMINISTRATIVE_FEE);
-        if(total > creditLimit){
-            throw new InsufficientCreditLimitException("[Error] Insufficient Credit Limit! Attempt Value (with fee): R$" + total + " | Credit Limit: R$" + creditLimit);
-        }else{
+        if (total > creditLimit) {
+            throw new InsufficientCreditLimitException(
+                    "Insufficient Credit Limit",
+                    "[Error] Insufficient Credit Limit! Attempt Value (with fee): R$" + total + " | Credit Limit: R$" + creditLimit);
+        } else {
             deductCreditLimit(total);
             System.out.println("[Credit] Payment of R$" + total + " approved! Remaining Limit: R$" + this.creditLimit);
             return true;
@@ -41,11 +45,11 @@ public class CreditCardPayment implements PaymentProcessor {
         return creditLimit;
     }
 
-    public void deductCreditLimit(double value){
+    public void deductCreditLimit(double value) {
         this.creditLimit -= value;
     }
 
-    public void depositCreditLimit(double value){
+    public void depositCreditLimit(double value) {
         this.creditLimit += value;
     }
 }
