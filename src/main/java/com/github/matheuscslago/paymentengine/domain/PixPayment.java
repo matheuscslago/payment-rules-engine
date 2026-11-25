@@ -30,11 +30,6 @@ public class PixPayment implements PaymentProcessor {
         }
     }
 
-    @Override
-    public String method() {
-        return "Pix";
-    }
-
     public String getPixKey() {
         return pixKey;
     }
