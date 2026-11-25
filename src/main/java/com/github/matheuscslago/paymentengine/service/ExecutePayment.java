@@ -44,4 +44,12 @@ public class ExecutePayment {
             System.out.println(record);
         }
     }
+
+    public void showRefusedRecords(){
+        for(TransactionRecord record : transactionRecordList){
+            if(record.getStatus() == Status.REFUSED){
+                System.out.println(record);
+            }
+        }
+    }
 }

@@ -5,11 +5,11 @@ import com.github.matheuscslago.paymentengine.exception.InvalidPixKeyException;
 import com.github.matheuscslago.paymentengine.interfaces.PaymentProcessor;
 
 public class PixPayment implements PaymentProcessor {
-    private final String pixKey;
+    private final int pixKey;
     private double debitLimit;
 
-    public PixPayment(String pixKey, double debitLimit) {
-        if (pixKey == null || pixKey.trim().isEmpty()) {
+    public PixPayment(int pixKey, double debitLimit) {
+        if (pixKey < 0) {
             throw new InvalidPixKeyException(
                     "Invalid Pix Key",
                     "[Error] Invalid Pix Key!");
@@ -34,7 +34,7 @@ public class PixPayment implements PaymentProcessor {
         }
     }
 
-    public String getPixKey() {
+    public int getPixKey() {
         return pixKey;
     }
 
