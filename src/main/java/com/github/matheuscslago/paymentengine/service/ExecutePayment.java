@@ -30,7 +30,7 @@ public class ExecutePayment {
             System.out.println("Status: [" + status + "] Invalid Pix Key.");
         }catch (IllegalArgumentException e){
             status = Status.REFUSED;
-            reason = e.getMessage();
+            reason = "Invalid Data";
             System.out.println(e.getMessage());
             System.out.println("Status: [" + status + "] Invalid Data.");
         }

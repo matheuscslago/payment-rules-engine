@@ -9,10 +9,6 @@ public class CreditCardPayment implements PaymentProcessor {
     private static final double ADMINISTRATIVE_FEE = 0.02;
 
     public CreditCardPayment(String cardNumber, double creditLimit) {
-        if (cardNumber == null || cardNumber.trim().isEmpty()) {
-            throw new IllegalArgumentException("[Error] This card needs to have a number!");
-        }
-
         if (creditLimit < 0) {
             throw new InsufficientCreditLimitException(
                     "Insufficient Credit Limit",
@@ -26,6 +22,9 @@ public class CreditCardPayment implements PaymentProcessor {
     @Override
     public boolean processPayment(double amount) {
         double total = amount + (amount * ADMINISTRATIVE_FEE);
+        if (cardNumber == null || cardNumber.trim().isEmpty()) {
+            throw new IllegalArgumentException("[Error] This card needs to have a number!");
+        }
         if (total > creditLimit) {
             throw new InsufficientCreditLimitException(
                     "Insufficient Credit Limit",

@@ -13,7 +13,7 @@ public class TesteMain {
         System.out.println("\n--- [EXECUÇÃO DE TRANSAÇÕES] ---");
         try {
             PaymentProcessor creditPayment = new CreditCardPayment("01923", 5000.0);
-            engine.executePayment(creditPayment, 7000.0);
+            engine.executePayment(creditPayment, 2400.0);
         } catch (RuntimeException e) {
             System.out.println(e.getMessage());
         }
