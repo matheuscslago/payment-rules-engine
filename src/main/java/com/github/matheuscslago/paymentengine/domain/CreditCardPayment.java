@@ -21,6 +21,9 @@ public class CreditCardPayment implements PaymentProcessor {
 
     @Override
     public boolean processPayment(double amount) {
+        if (amount <= 0){
+            throw new IllegalArgumentException("[Error] Amount must be positive!");
+        }
         double total = amount + (amount * ADMINISTRATIVE_FEE);
         if (cardNumber == null || cardNumber.trim().isEmpty()) {
             throw new IllegalArgumentException("[Error] This card needs to have a number!");
@@ -44,11 +47,11 @@ public class CreditCardPayment implements PaymentProcessor {
         return creditLimit;
     }
 
-    public void deductCreditLimit(double value) {
+    private void deductCreditLimit(double value) {
         this.creditLimit -= value;
     }
 
-    public void depositCreditLimit(double value) {
+    private void depositCreditLimit(double value) {
         this.creditLimit += value;
     }
 }

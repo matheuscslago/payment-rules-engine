@@ -10,7 +10,7 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class ExecutePayment {
-    List<TransactionRecord> transactionRecordList = new LinkedList<>();
+    private final List<TransactionRecord> transactionRecordList = new LinkedList<>();
     public void executePayment(PaymentProcessor payment, double value) {
         Status status;
         String reason;

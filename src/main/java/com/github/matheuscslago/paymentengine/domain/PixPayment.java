@@ -23,11 +23,15 @@ public class PixPayment implements PaymentProcessor {
                     "Invalid Pix Key",
                     "[Error] Invalid Pix Key!");
         }
+        if (amount <= 0){
+            throw new IllegalArgumentException("[Error] Amount must be positive!");
+        }
         if (amount > debitLimit) {
             throw new InsufficientDebitLimitException(
                     "Insufficient Debit Limit",
                     "[Error] Insufficient Debit Limit! Attempt Value: R$" + amount + " | Debit Limit: R$" + debitLimit);
         }
+
         deductDebitLimit(amount);
         System.out.println("[Pix] Payment of R$" + amount + " instantly approved! Remaining Limit: R$" + this.debitLimit);
         return true;
@@ -42,11 +46,11 @@ public class PixPayment implements PaymentProcessor {
         return debitLimit;
     }
 
-    public void deductDebitLimit(double value) {
+    private void deductDebitLimit(double value) {
         this.debitLimit -= value;
     }
 
-    public void depositDebitLimit(double value) {
+    private void depositDebitLimit(double value) {
         this.debitLimit += value;
     }
 }
