@@ -4,6 +4,7 @@ import com.github.matheuscslago.paymentengine.domain.TransactionRecord;
 import com.github.matheuscslago.paymentengine.enums.Status;
 import com.github.matheuscslago.paymentengine.exception.InvalidPixKeyException;
 import com.github.matheuscslago.paymentengine.exception.PaymentException;
+import com.github.matheuscslago.paymentengine.exception.TransactionNotFoundException;
 import com.github.matheuscslago.paymentengine.interfaces.PaymentProcessor;
 import java.util.LinkedList;
 import java.util.List;
@@ -40,15 +41,37 @@ public class ExecutePayment {
     }
 
     public void showRecords(){
+        System.out.println("\n--- RELATÓRIO DE AUDITORIA (HISTÓRICO COMPLETO) ---");
         for(TransactionRecord record : transactionRecordList){
             System.out.println(record);
         }
     }
 
     public void showRefusedRecords(){
+        System.out.println("\n--- APENAS TRANSAÇÕES RECUSADAS ---");
         for(TransactionRecord record : transactionRecordList){
             if(record.getStatus() == Status.REFUSED){
                 System.out.println(record);
+            }
+        }
+    }
+
+    public void totalCalculatedAmount(){
+        double total = 0;
+        for(TransactionRecord record : transactionRecordList){
+            if(record.getStatus() == Status.APPROVED){
+                total += record.getValue();
+            }
+        }
+        System.out.println("\n-Total Aprovado Processado: R$" + total);
+    }
+
+    public void searchByID(int id){
+        for(TransactionRecord record : transactionRecordList){
+            if(record.getId() == id){
+                System.out.println(record);
+            }else{
+                throw new TransactionNotFoundException("[Error] Transaction with id " + id + " not found!\n" + "[" + Status.REFUSED + "] Search failed.");
             }
         }
     }
